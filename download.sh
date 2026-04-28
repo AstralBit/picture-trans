@@ -31,8 +31,11 @@ download() {
         return
     fi
 
+    # 去掉查询参数，下载原图
+    local clean_url="${url%%\?*}"
+
     echo "⬇  下载: $filename"
-    curl -sL -o "$output_path" "$url"
+    curl -sL -o "$output_path" "$clean_url"
     echo "✅ 完成: $output_path"
 }
 
